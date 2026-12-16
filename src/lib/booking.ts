@@ -10,7 +10,11 @@ const isoDateSchema = z
 
 export const bookingSchema = z
   .object({
-    guestName: z.string().trim().min(2, "Enter your name.").max(80, "Keep your name under 80 characters."),
+    guestName: z
+      .string()
+      .trim()
+      .min(2, "Enter your name.")
+      .max(80, "Keep your name under 80 characters."),
     phoneNumber: z
       .string()
       .trim()
@@ -20,7 +24,10 @@ export const bookingSchema = z
         const digits = value.replace(/\D/g, "");
         return digits.length >= 10 && digits.length <= 15;
       }, "Enter a phone number with 10–15 digits."),
-    checkIn: isoDateSchema.refine((value) => value >= getLocalTodayIso(), "Check-in cannot be in the past."),
+    checkIn: isoDateSchema.refine(
+      (value) => value >= getLocalTodayIso(),
+      "Check-in cannot be in the past.",
+    ),
     checkOut: isoDateSchema,
     adults: z
       .string()
